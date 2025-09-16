@@ -28,14 +28,19 @@ public class Employee {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private boolean isFinOrOpenArms;
 
 
-    public Employee(String employeeId, String fullName, String companyEmail, String password) {
+    public Employee(String employeeId, String fullName, String phoneNumber, String companyEmail, String password, boolean isFinOrOpenArms) {
         this.employeeId = employeeId;
         this.fullName = fullName;
+        this.phoneNumber = phoneNumber;
         this.companyEmail = companyEmail;
         this.password = password;
+        this.isFinOrOpenArms = isFinOrOpenArms;
     }
+
 
     public Employee() {
     }

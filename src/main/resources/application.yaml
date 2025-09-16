@@ -4,8 +4,13 @@ spring:
     username: root
     password: vin@448
 
-
-  # jpa settings
   jpa:
     hibernate:
       ddl-auto: update
+    show-sql: true
+
+  security:
+    user:
+      name: admin
+      password: admin123
+      roles: ADMIN

@@ -1,10 +1,10 @@
-package com.quibbo.auth.service.impl;
+package com.attendance.Fin.service.impl;
 
-import com.quibbo.auth.model.Employee;
-import com.quibbo.auth.model.EmployeeId;
-import com.quibbo.auth.repository.EmployeeIdRepository;
-import com.quibbo.auth.repository.EmployeeRepository;
-import com.quibbo.auth.service.EmployeeService;
+import com.attendance.Fin.model.Employee;
+import com.attendance.Fin.model.EmployeeId;
+import com.attendance.Fin.repository.EmployeeIdRepository;
+import com.attendance.Fin.repository.EmployeeRepository;
+import com.attendance.Fin.service.EmployeeService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -54,18 +54,21 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     /// Password
     @Override
-    public String updateEmployee(String employee, String password) {
+    public String updateEmployee(String employee, String password, String newPassword) {
         Employee data = employeeRepository.findById(employee).orElse(null);
         if (data == null) {
             return "Employee ID not found";
         }
 
+        if (!passwordEncoder.matches(password, data.getPassword())) {
+            return "Invalid credentials";
+        }
 
-        if (passwordEncoder.matches(password, data.getPassword())) {
+        if (passwordEncoder.matches(newPassword, data.getPassword())) {
             return "Password is already the same";
         }
 
-        data.setPassword(passwordEncoder.encode(password)); // 👉 Encode new password
+        data.setPassword(passwordEncoder.encode(newPassword)); //  Encode new password
         employeeRepository.save(data);
         return "Password updated successfully";
     }
@@ -82,8 +85,8 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public String loginEmployee(String employee, String password) {
-        Employee data = employeeRepository.findById(employee).orElse(null);
+    public String loginEmployee(String employeeId, String password) {
+        Employee data = employeeRepository.findById(employeeId).orElse(null);
         if (data == null) {
             return "Employee ID  not found";
         }

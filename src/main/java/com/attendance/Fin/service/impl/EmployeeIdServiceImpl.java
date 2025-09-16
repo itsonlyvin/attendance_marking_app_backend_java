@@ -1,9 +1,9 @@
-package com.quibbo.auth.service.impl;
+package com.attendance.Fin.service.impl;
 
-import com.quibbo.auth.model.EmployeeId;
-import com.quibbo.auth.repository.EmployeeIdRepository;
-import com.quibbo.auth.responseWrapperClasses.EmployeeIdResponse;
-import com.quibbo.auth.service.EmployeeIdService;
+import com.attendance.Fin.model.EmployeeId;
+import com.attendance.Fin.repository.EmployeeIdRepository;
+import com.attendance.Fin.responseWrapperClasses.EmployeeIdResponse;
+import com.attendance.Fin.service.EmployeeIdService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

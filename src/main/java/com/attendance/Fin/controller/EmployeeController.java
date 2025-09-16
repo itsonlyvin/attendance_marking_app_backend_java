@@ -19,6 +19,7 @@ public class EmployeeController {
         this.employeeService = employeeService;
     }
 
+    /// Create
     @PostMapping
     public String createEmployeeId(@RequestBody Employee employee) {
 
@@ -26,24 +27,29 @@ public class EmployeeController {
     }
 
     /// Password
-    @PutMapping("/{employeeId}/update-registered")
+    @PutMapping("/update-registered")
     public String updateEmployeePassword(
-            @PathVariable String employeeId,
+
             @RequestBody Map<String, String> body) {
+        String employeeId = body.get("employeeId");
         String password = body.get("password");
-        return employeeService.updateEmployee(employeeId, password);
+        String newPassword = body.get("newPassword");
+        return employeeService.updateEmployee(employeeId, password,newPassword);
 
     }
 
+    /// Get
     @GetMapping("/{employee}")
     public Employee getEmployeeIdDetails(@PathVariable String employee) {
         return employeeService.getEmployeeDetails(employee);
     }
 
-    @PutMapping("/login/{employee}")
-    public String loginEmployee(@PathVariable String employee,@RequestBody Map<String, String> body) {
+    /// Login
+    @PutMapping("/login")
+    public String loginEmployee(@RequestBody Map<String, String> body) {
+        String employeeId = body.get("employeeId");
         String password = body.get("password");
-        return employeeService.loginEmployee(employee, password);
+        return employeeService.loginEmployee(employeeId, password);
     }
     
     
