@@ -19,7 +19,7 @@ public class EmployeeId {
     private String employeeId;
 
     @Column(nullable = false)
-    private boolean isRegistered = false; // Tracks if the employee completed registration
+    private boolean isRegistered = false;
 
     public EmployeeId(String employeeId, boolean isRegistered) {
         this.employeeId = employeeId;

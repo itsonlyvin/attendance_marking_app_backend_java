@@ -8,7 +8,7 @@ import com.attendance.Fin.service.EmployeeService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Objects;
+import java.util.List;
 
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
@@ -38,16 +38,27 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         if (status.isRegistered()) {
             return "Employee already registered.";
+        }else {
+
+
+
+            try {
+                employee.setPassword(passwordEncoder.encode(employee.getPassword()));
+                employeeRepository.save(employee);
+            } catch (Exception e) {
+                return "Invalid";
+            }
+
+
+
+            status.setRegistered(true);
+            employeeIdRepository.save(status);
+
+
+            return "success";
+
         }
 
-        status.setRegistered(true);
-        employeeIdRepository.save(status);
-
-
-        employee.setPassword(passwordEncoder.encode(employee.getPassword()));
-        employeeRepository.save(employee);
-
-        return "success";
     }
 
 
@@ -98,5 +109,24 @@ public class EmployeeServiceImpl implements EmployeeService {
             return "Invalid credentials";
         }
     }
+
+    @Override
+    public List<Employee> getAllEmployees() {
+        return employeeRepository.findAll();
+    }
+
+    @Override
+    public List<Employee> getFinEmployees() {
+        return employeeRepository.findByFinOpenArmsTrue();
+    }
+
+    @Override
+    public List<Employee> getOpenArmsEmployees() {
+        return employeeRepository.findByFinOpenArmsFalse();
+    }
+
+
+
+
 
 }
