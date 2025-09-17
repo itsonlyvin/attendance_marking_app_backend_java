@@ -1,10 +1,9 @@
 package com.attendance.Fin.controller;
 
-
-
 import com.attendance.Fin.model.EmployeeId;
 import com.attendance.Fin.responseWrapperClasses.EmployeeIdResponse;
 import com.attendance.Fin.service.EmployeeIdService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,32 +20,32 @@ public class EmployeeIdController {
 
     /// Create
     @PostMapping
-    public String createEmployeeId(@RequestBody EmployeeId employeeId) {
-
+    public ResponseEntity<String> createEmployeeId(@RequestBody EmployeeId employeeId) {
         return employeeIdService.createEmployeeId(employeeId);
     }
 
     /// Get
     @GetMapping("/{employeeId}")
-    public EmployeeIdResponse getEmployeeIdDetails(@PathVariable String employeeId) {
+    public ResponseEntity<EmployeeIdResponse> getEmployeeIdDetails(@PathVariable String employeeId) {
         return employeeIdService.getEmployeeIdDetails(employeeId);
     }
 
-    /// GetAll
+    /// Get All
     @GetMapping("/all_employees")
-    public List<EmployeeId> getAllEmployeeIds() {
+    public ResponseEntity<List<EmployeeId>> getAllEmployeeIds() {
         return employeeIdService.getAllEmployeeIds();
     }
 
-    /// UpdateRegisterdStatus
+    /// Update Registered Status
     @PutMapping("/{employeeId}/update-registered")
-    public String updateRegisteredStatus(@PathVariable String employeeId, @RequestParam boolean status) {
+    public ResponseEntity<String> updateRegisteredStatus(@PathVariable String employeeId,
+                                                         @RequestParam boolean status) {
         return employeeIdService.updateRegisteredStatus(employeeId, status);
     }
 
-    /// DeleteEmployeeId
+    /// Delete EmployeeId
     @DeleteMapping("/{employeeId}")
-    public String deleteEmployeeId(@PathVariable String employeeId) {
+    public ResponseEntity<String> deleteEmployeeId(@PathVariable String employeeId) {
         return employeeIdService.deleteEmployeeId(employeeId);
     }
 }

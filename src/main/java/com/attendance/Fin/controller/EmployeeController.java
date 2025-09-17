@@ -1,11 +1,8 @@
 package com.attendance.Fin.controller;
 
-
-
-
 import com.attendance.Fin.model.Employee;
-import com.attendance.Fin.model.EmployeeId;
 import com.attendance.Fin.service.EmployeeService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,60 +20,48 @@ public class EmployeeController {
 
     /// Create
     @PostMapping
-    public String createEmployeeId(@RequestBody Employee employee) {
-
+    public ResponseEntity<String> createEmployee(@RequestBody Employee employee) {
         return employeeService.createEmployee(employee);
     }
 
-    /// Password
+    /// Password update
     @PutMapping("/update-registered")
-    public String updateEmployeePassword(
-
-            @RequestBody Map<String, String> body) {
+    public ResponseEntity<String> updateEmployeePassword(@RequestBody Map<String, String> body) {
         String employeeId = body.get("employeeId");
         String password = body.get("password");
         String newPassword = body.get("newPassword");
-        return employeeService.updateEmployee(employeeId, password,newPassword);
-
+        return employeeService.updateEmployee(employeeId, password, newPassword);
     }
 
-    /// Get
+    /// Get employee by ID
     @GetMapping("/{employee}")
-    public Employee getEmployeeIdDetails(@PathVariable String employee) {
+    public ResponseEntity<?> getEmployeeDetails(@PathVariable String employee) {
         return employeeService.getEmployeeDetails(employee);
     }
 
-
-    /// GetAll
+    /// Get all employees
     @GetMapping("/all_employees")
-    public List<Employee> getAllEmployeeIds() {
+    public ResponseEntity<List<Employee>> getAllEmployees() {
         return employeeService.getAllEmployees();
     }
 
-    /// GetAll fin
+    /// Get all Fin employees
     @GetMapping("/all_employees_fin")
-    public List<Employee> getFinEmployees() {
+    public ResponseEntity<List<Employee>> getFinEmployees() {
         return employeeService.getFinEmployees();
     }
 
-    /// GetAll openarms
+    /// Get all OpenArms employees
     @GetMapping("/all_employees_openarms")
-    public List<Employee> getOpenArmsEmployees() {
+    public ResponseEntity<List<Employee>> getOpenArmsEmployees() {
         return employeeService.getOpenArmsEmployees();
     }
 
-
-
-
-
     /// Login
     @PutMapping("/login")
-    public String loginEmployee(@RequestBody Map<String, String> body) {
+    public ResponseEntity<String> loginEmployee(@RequestBody Map<String, String> body) {
         String employeeId = body.get("employeeId");
         String password = body.get("password");
         return employeeService.loginEmployee(employeeId, password);
     }
-    
-    
-    
 }

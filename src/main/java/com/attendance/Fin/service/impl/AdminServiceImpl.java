@@ -1,102 +1,94 @@
 package com.attendance.Fin.service.impl;
 
 import com.attendance.Fin.model.Admin;
-import com.attendance.Fin.model.Admin;
 import com.attendance.Fin.model.AdminId;
 import com.attendance.Fin.repository.AdminRepository;
 import com.attendance.Fin.repository.AdminIdRepository;
-import com.attendance.Fin.repository.AdminRepository;
 import com.attendance.Fin.service.AdminService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-
 @Service
 public class AdminServiceImpl implements AdminService {
-
-
-    public AdminServiceImpl(AdminRepository adminRepository, AdminIdRepository adminIdRepository, BCryptPasswordEncoder passwordEncoder) {
-        this.adminRepository = adminRepository;
-        this.adminIdRepository = adminIdRepository;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     private final AdminRepository adminRepository;
     private final AdminIdRepository adminIdRepository;
     private final BCryptPasswordEncoder passwordEncoder;
 
-
+    public AdminServiceImpl(AdminRepository adminRepository,
+                            AdminIdRepository adminIdRepository,
+                            BCryptPasswordEncoder passwordEncoder) {
+        this.adminRepository = adminRepository;
+        this.adminIdRepository = adminIdRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     @Override
-    public String createAdmin(Admin admin) {
-
+    public ResponseEntity<String> createAdmin(Admin admin) {
         AdminId status = adminIdRepository.findById(admin.getAdminId()).orElse(null);
         if (status == null) {
-            return "Invalid Admin ID. Not found in admin_ids table.";
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Invalid Admin ID. Not found in admin_ids table.");
         }
 
         if (status.isRegistered()) {
-            return "Admin already registered.";
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("Admin already registered.");
         }
 
-        status.setRegistered(true);
-        adminIdRepository.save(status);
+        try {
+            admin.setPassword(passwordEncoder.encode(admin.getPassword()));
+            adminRepository.save(admin);
+            status.setRegistered(true);
+            adminIdRepository.save(status);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Error while saving admin.");
+        }
 
-
-        admin.setPassword(passwordEncoder.encode(admin.getPassword()));
-        adminRepository.save(admin);
-
-        return "success";
+        return ResponseEntity.status(HttpStatus.CREATED).body("Admin registered successfully.");
     }
 
-
-
-    /// Password
     @Override
-    public String updateAdmin(String admin, String password, String newPassword) {
-        Admin data = adminRepository.findById(admin).orElse(null);
+    public ResponseEntity<String> updateAdmin(String adminId, String password, String newPassword) {
+        Admin data = adminRepository.findById(adminId).orElse(null);
         if (data == null) {
-            return "Admin ID not found";
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Admin ID not found");
         }
 
         if (!passwordEncoder.matches(password, data.getPassword())) {
-            return "Invalid credentials";
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
         }
 
         if (passwordEncoder.matches(newPassword, data.getPassword())) {
-            return "Password is already the same";
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Password is already the same");
         }
 
-        data.setPassword(passwordEncoder.encode(newPassword)); //  Encode new password
+        data.setPassword(passwordEncoder.encode(newPassword));
         adminRepository.save(data);
-        return "Password updated successfully";
+        return ResponseEntity.ok("Password updated successfully");
     }
 
     @Override
-    public Admin getAdminDetails(String admin) {
-        if (adminRepository.existsById(admin)) {
-
-            return adminRepository.findById(admin).orElse(null);
-
-        } else {
-            return null;
-        }
+    public ResponseEntity<Admin> getAdminDetails(String adminId) {
+        return adminRepository.findById(adminId)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(null));
     }
 
     @Override
-    public String loginAdmin(String adminId, String password) {
+    public ResponseEntity<String> loginAdmin(String adminId, String password) {
         Admin data = adminRepository.findById(adminId).orElse(null);
         if (data == null) {
-            return "Admin ID  not found";
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Admin ID not found");
         }
-
 
         if (passwordEncoder.matches(password, data.getPassword())) {
-            return "Login successful";
+            return ResponseEntity.ok("Login successful");
         } else {
-            return "Invalid credentials";
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Invalid credentials");
         }
     }
-
 }
-

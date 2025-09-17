@@ -13,7 +13,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
     // Open Arms employees → finOrOpenArms = true
     List<Employee> findByFinOpenArmsFalse();
 
-//    // (Optional: general method if you want to pass value)
-//    List<Employee> findByFinOrOpenArms(boolean status);
 
+    boolean existsByCompanyEmail(String email);
+    boolean existsByPhoneNumber(String phoneNumber);
 }

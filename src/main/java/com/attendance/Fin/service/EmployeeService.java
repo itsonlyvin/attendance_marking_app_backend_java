@@ -1,25 +1,23 @@
 package com.attendance.Fin.service;
 
-
 import com.attendance.Fin.model.Employee;
-import com.attendance.Fin.model.EmployeeId;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
 public interface EmployeeService {
 
-    public  String  createEmployee(Employee employee);
-    public  String updateEmployee(String employee, String password, String newPassword);
-    public  Employee getEmployeeDetails(String employee);
-    public  String loginEmployee(String employeeId,  String password);
-    public List<Employee> getAllEmployees();
+    ResponseEntity<String> createEmployee(Employee employee);
 
+    ResponseEntity<String> updateEmployee(String employee, String password, String newPassword);
 
-    List<Employee> getFinEmployees();
-    List<Employee> getOpenArmsEmployees();
+    ResponseEntity<?> getEmployeeDetails(String employee);
 
+    ResponseEntity<String> loginEmployee(String employeeId, String password);
 
+    ResponseEntity<List<Employee>> getAllEmployees();
 
+    ResponseEntity<List<Employee>> getFinEmployees();
 
+    ResponseEntity<List<Employee>> getOpenArmsEmployees();
 }
-

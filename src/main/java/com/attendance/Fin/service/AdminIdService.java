@@ -2,17 +2,24 @@ package com.attendance.Fin.service;
 
 import com.attendance.Fin.model.AdminId;
 import com.attendance.Fin.responseWrapperClasses.AdminIdResponse;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
 public interface AdminIdService {
 
-    public  String  createAdminId(AdminId adminId);
-    public  String deleteAdminId(String adminId);
+    // Create a new Admin ID
+    ResponseEntity<String> createAdminId(AdminId adminId);
 
-    String updateRegisteredStatus(String adminId, boolean status);
+    // Delete an existing Admin ID
+    ResponseEntity<String> deleteAdminId(String adminId);
 
-    public AdminIdResponse getAdminIdDetails(String adminId);
-    public List<AdminId> getAllAdminIds();
+    // Update the registered status
+    ResponseEntity<String> updateRegisteredStatus(String adminId, boolean status);
 
+    // Get Admin ID details
+    ResponseEntity<AdminIdResponse> getAdminIdDetails(String adminId);
+
+    // Get all Admin IDs
+    ResponseEntity<List<AdminId>> getAllAdminIds();
 }

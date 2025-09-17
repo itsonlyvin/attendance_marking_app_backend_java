@@ -1,15 +1,15 @@
 package com.attendance.Fin.service;
 
-
 import com.attendance.Fin.model.Admin;
-import org.springframework.stereotype.Service;
+import org.springframework.http.ResponseEntity;
 
 public interface AdminService {
 
-    public  String  createAdmin(Admin admin);
-    public  String updateAdmin(String admin, String password, String newPassword);
-    public Admin getAdminDetails(String admin);
-    public  String loginAdmin(String AdminId,  String password);
+    ResponseEntity<String> createAdmin(Admin admin);
 
+    ResponseEntity<String> updateAdmin(String adminId, String password, String newPassword);
+
+    ResponseEntity<Admin> getAdminDetails(String adminId);
+
+    ResponseEntity<String> loginAdmin(String adminId, String password);
 }
-

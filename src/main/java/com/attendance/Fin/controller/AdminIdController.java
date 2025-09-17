@@ -1,10 +1,9 @@
 package com.attendance.Fin.controller;
 
-
-
 import com.attendance.Fin.model.AdminId;
 import com.attendance.Fin.responseWrapperClasses.AdminIdResponse;
 import com.attendance.Fin.service.AdminIdService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,33 +20,32 @@ public class AdminIdController {
 
     /// Create
     @PostMapping
-    public String createAdminId(@RequestBody AdminId adminId) {
-
+    public ResponseEntity<String> createAdminId(@RequestBody AdminId adminId) {
         return adminIdService.createAdminId(adminId);
     }
 
-    /// Get
+    /// Get by ID
     @GetMapping("/{adminId}")
-    public AdminIdResponse getAdminIdDetails(@PathVariable String adminId) {
+    public ResponseEntity<AdminIdResponse> getAdminIdDetails(@PathVariable String adminId) {
         return adminIdService.getAdminIdDetails(adminId);
     }
 
-    /// GetAll
-    @GetMapping("/all_admin")
-    public List<AdminId> getAllAdminIds() {
+    /// Get all
+    @GetMapping("/all")
+    public ResponseEntity<List<AdminId>> getAllAdminIds() {
         return adminIdService.getAllAdminIds();
     }
 
-    /// UpdateRegisterdStatus
+    /// Update registered status
     @PutMapping("/{adminId}/update-registered")
-    public String updateRegisteredStatus(@PathVariable String adminId, @RequestParam boolean status) {
+    public ResponseEntity<String> updateRegisteredStatus(@PathVariable String adminId,
+                                                         @RequestParam boolean status) {
         return adminIdService.updateRegisteredStatus(adminId, status);
     }
 
-
-    /// DeleteAdminId
+    /// Delete
     @DeleteMapping("/{adminId}")
-    public String deleteAdminId(@PathVariable String adminId) {
+    public ResponseEntity<String> deleteAdminId(@PathVariable String adminId) {
         return adminIdService.deleteAdminId(adminId);
     }
 }
