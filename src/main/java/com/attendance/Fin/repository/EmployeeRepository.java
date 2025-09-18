@@ -16,4 +16,7 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
 
     boolean existsByCompanyEmail(String email);
     boolean existsByPhoneNumber(String phoneNumber);
+    Employee findByEmailVerificationCode(String code);
+
+    Employee findByCompanyEmail(String email);
 }

@@ -8,6 +8,8 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 
 @Entity
 @Table(name = "admin")
@@ -25,19 +27,32 @@ public class Admin {
     @Column(unique = true,nullable = false)
     private String phoneNumber;
 
-    @Column(unique = true, nullable = false)
+    @Column( unique = true,nullable = false)
     private String companyEmail;
 
     @Column(nullable = false)
     private String password;
 
 
-    public Admin(String adminId, String fullName, String phoneNumber, String companyEmail, String password) {
+    @Column(nullable = false)
+    private boolean emailVerified = false;
+
+    @Column
+    private String emailVerificationCode;
+
+
+    @Column(name = "email_verification_expiry")
+    private LocalDateTime emailVerificationExpiry;
+
+    public Admin(String adminId, String fullName, String phoneNumber, String companyEmail, String password, boolean emailVerified, String emailVerificationCode, LocalDateTime emailVerificationExpiry) {
         AdminId = adminId;
         this.fullName = fullName;
         this.phoneNumber = phoneNumber;
         this.companyEmail = companyEmail;
         this.password = password;
+        this.emailVerified = emailVerified;
+        this.emailVerificationCode = emailVerificationCode;
+        this.emailVerificationExpiry = emailVerificationExpiry;
     }
 
     public Admin() {

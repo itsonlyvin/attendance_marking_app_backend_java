@@ -64,4 +64,37 @@ public class EmployeeController {
         String password = body.get("password");
         return employeeService.loginEmployee(employeeId, password);
     }
+
+    /// 🔹 Verify Email
+    @PostMapping("/verify-email")
+    public ResponseEntity<String> verifyEmail(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        String code = body.get("code");
+        return employeeService.verifyEmail(email, code);
+    }
+
+    /// 🔹 Resend Verification Code
+    @PostMapping("/resend-verification")
+    public ResponseEntity<String> resendVerification(@RequestBody Map<String, String> body) {
+        String email = body.get("email");
+        return employeeService.resendVerificationCode(email);
+    }
+
+    /// 🔹 Forget Password
+    @PostMapping("/forget-password")
+    public ResponseEntity<String> forgetPassword(@RequestBody Map<String, String> body) {
+        String employeeId = body.get("employeeId");
+        return employeeService.forgetPassword(employeeId);
+    }
+
+    /// 🔹 Add New Password - verify code and update password
+    @PostMapping("/add-new-password")
+    public ResponseEntity<String> addNewPassword(@RequestBody Map<String, String> body) {
+        String code = body.get("code");
+        String newPassword = body.get("newPassword");
+        return employeeService.addNewPassword(code, newPassword);
+    }
+
+
+
 }

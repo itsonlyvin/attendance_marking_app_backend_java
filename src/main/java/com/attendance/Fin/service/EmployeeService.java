@@ -9,6 +9,8 @@ public interface EmployeeService {
 
     ResponseEntity<String> createEmployee(Employee employee);
 
+    ResponseEntity<String> resendVerificationCode(String email);
+
     ResponseEntity<String> updateEmployee(String employee, String password, String newPassword);
 
     ResponseEntity<?> getEmployeeDetails(String employee);
@@ -20,4 +22,14 @@ public interface EmployeeService {
     ResponseEntity<List<Employee>> getFinEmployees();
 
     ResponseEntity<List<Employee>> getOpenArmsEmployees();
+
+    ResponseEntity<String> verifyEmail(String email, String code);
+
+    ResponseEntity<String> forgetPassword(String employeeId);
+
+
+    ResponseEntity<String> addNewPassword(String newPassword, String code);
+
+
+
 }
