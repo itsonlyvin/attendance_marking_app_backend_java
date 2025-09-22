@@ -95,6 +95,20 @@ public class EmployeeController {
         return employeeService.addNewPassword(code, newPassword);
     }
 
+    /// 🔹 Endpoint to set salary
+    @PutMapping("/salary")
+    public ResponseEntity<String> updateSalary(@RequestBody Map<String, String> body) {
+        String employeeId = body.get("employeeId");
+        double salary = Double.parseDouble(body.get("salary"));
+        return employeeService.setSalary(employeeId, salary);
+    }
 
+    /// 🔹 Endpoint to set bonus
+    @PutMapping("/bonus")
+    public ResponseEntity<String> updateBonus(@RequestBody Map<String, String> body) {
+        String employeeId = body.get("employeeId");
+        double bonus = Double.parseDouble(body.get("bonus"));
+        return employeeService.setBonus(employeeId, bonus);
+    }
 
 }

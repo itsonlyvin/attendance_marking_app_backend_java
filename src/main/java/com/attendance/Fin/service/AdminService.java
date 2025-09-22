@@ -22,5 +22,10 @@ public interface AdminService {
     ResponseEntity<String> forgetPassword(String adminId);
 
 
+
     ResponseEntity<String> addNewPassword(String password, String code);
+
+
+
+
 }

@@ -13,6 +13,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.Random;
 
 @Service
@@ -179,7 +180,7 @@ public class AdminServiceImpl implements AdminService {
         Admin admin = adminRepository.findById(adminId).orElse(null);
         if (admin == null) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Employee ID not found.");
+                    .body("Admin ID not found.");
         }
 
         // Generate 4-digit reset code
@@ -202,6 +203,9 @@ public class AdminServiceImpl implements AdminService {
 
         return ResponseEntity.ok("Password reset code sent to your email.");
     }
+
+
+
 
     @Override
     public ResponseEntity<String> addNewPassword(String newPassword, String code) {

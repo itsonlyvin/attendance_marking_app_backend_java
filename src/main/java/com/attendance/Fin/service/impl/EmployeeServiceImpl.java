@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 
 @Service
@@ -261,4 +262,33 @@ public class EmployeeServiceImpl implements EmployeeService {
     public ResponseEntity<List<Employee>> getOpenArmsEmployees() {
         return ResponseEntity.ok(employeeRepository.findByFinOpenArmsFalse());
     }
+
+
+
+    @Override
+    public ResponseEntity<String> setSalary(String employeeId, double salary) {
+        Optional<Employee> employeeOpt = employeeRepository.findById(employeeId);
+        if (employeeOpt.isPresent()) {
+            Employee employee = employeeOpt.get();
+            employee.setSalary(salary);  // directly set the double value
+            employeeRepository.save(employee);
+            return ResponseEntity.ok("Salary updated successfully.");
+        } else {
+            return ResponseEntity.status(404).body("Employee not found.");
+        }
+    }
+
+    @Override
+    public ResponseEntity<String> setBonus(String employeeId, double bonus) {
+        Optional<Employee> employeeOpt = employeeRepository.findById(employeeId);
+        if (employeeOpt.isPresent()) {
+            Employee employee = employeeOpt.get();
+            employee.setBonus(bonus);  // directly set the double value
+            employeeRepository.save(employee);
+            return ResponseEntity.ok("Bonus updated successfully.");
+        } else {
+            return ResponseEntity.status(404).body("Employee not found.");
+        }
+    }
+
 }

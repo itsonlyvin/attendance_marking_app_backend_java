@@ -42,7 +42,14 @@ public class Employee {
     @Column(name = "email_verification_expiry")
     private LocalDateTime emailVerificationExpiry;
 
-    public Employee(String employeeId, String fullName, String phoneNumber, String companyEmail, String password, boolean finOpenArms, boolean emailVerified, String emailVerificationCode, LocalDateTime emailVerificationExpiry) {
+    @Column()
+    private double salary =  0;
+
+    @Column()
+    private double bonus = 0;
+
+
+    public Employee(String employeeId, String fullName, String phoneNumber, String companyEmail, String password, boolean finOpenArms, boolean emailVerified, String emailVerificationCode, LocalDateTime emailVerificationExpiry, double salary, double bonus) {
         this.employeeId = employeeId;
         this.fullName = fullName;
         this.phoneNumber = phoneNumber;
@@ -52,6 +59,8 @@ public class Employee {
         this.emailVerified = emailVerified;
         this.emailVerificationCode = emailVerificationCode;
         this.emailVerificationExpiry = emailVerificationExpiry;
+        this.salary = salary;
+        this.bonus = bonus;
     }
 
     public Employee() {
